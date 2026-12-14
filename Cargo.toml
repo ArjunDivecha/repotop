@@ -1,0 +1,23 @@
+[package]
+name = "repotop"
+version = "0.1.0"
+edition = "2021"
+description = "A macOS terminal resource monitor that groups CPU, memory, GPU, and ports by Git repository instead of raw process names."
+license = "MIT"
+readme = "README.md"
+keywords = ["macos", "tui", "monitor", "git", "top"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+libc = "0.2"
+ratatui = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
