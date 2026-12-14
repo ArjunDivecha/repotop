@@ -19,7 +19,7 @@ jobs:
           - target: x86_64-apple-darwin
             asset: repotop-macos-x86_64.tar.gz
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -30,7 +30,7 @@ jobs:
           tar -czf ${{ matrix.asset }} -C target/${{ matrix.target }}/release repotop
           shasum -a 256 ${{ matrix.asset }} > ${{ matrix.asset }}.sha256
       - name: Upload to GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             ${{ matrix.asset }}
