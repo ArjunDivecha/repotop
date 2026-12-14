@@ -43,10 +43,19 @@
 
 ## Installation
 
+### Prebuilt macOS binary (GitHub Releases)
+
+Download the latest Apple Silicon (`arm64`) or Intel (`x86_64`) tarball from [Releases](https://github.com/ArjunDivecha/repotop/releases):
+
+```bash
+curl -fsSL https://github.com/ArjunDivecha/repotop/releases/latest/download/repotop-macos-arm64.tar.gz \
+  | tar -xz -C ~/.local/bin
+```
+
 ### From source (Rust 1.75+, macOS)
 
 ```bash
-git clone https://github.com/<your-username>/repotop.git
+git clone https://github.com/ArjunDivecha/repotop.git
 cd repotop
 cargo install --path .
 ```

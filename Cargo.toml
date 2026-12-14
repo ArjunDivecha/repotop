@@ -5,6 +5,8 @@ edition = "2021"
 description = "A macOS terminal resource monitor that groups CPU, memory, GPU, and ports by Git repository instead of raw process names."
 license = "MIT"
 readme = "README.md"
+repository = "https://github.com/ArjunDivecha/repotop"
+homepage = "https://github.com/ArjunDivecha/repotop"
 keywords = ["macos", "tui", "monitor", "git", "top"]
 categories = ["command-line-utilities", "development-tools"]
 
