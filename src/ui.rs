@@ -135,7 +135,13 @@ fn render_top_banner(f: &mut Frame, area: Rect, app: &App, snap: &crate::model::
         snap.sample_duration_ms
     );
 
-    let pad = (area.width as usize).saturating_sub(left.chars().count() + right.chars().count());
+    let mut pad =
+        (area.width as usize).saturating_sub(left.chars().count() + right.chars().count());
+    let air = crate::air_banner()
+        .map(|text| format!(" · {text}"))
+        .filter(|text| text.chars().count() < pad)
+        .unwrap_or_default();
+    pad -= air.chars().count();
     let line = Line::from(vec![
         Span::styled(
             " repotop",
@@ -145,6 +151,7 @@ fn render_top_banner(f: &mut Frame, area: Rect, app: &App, snap: &crate::model::
             format!("  {} · {} · {:.0} GB", sys.chip_name, cores_str, mem_gb),
             Style::default().fg(TEXT_DIM),
         ),
+        Span::styled(air, Style::default().fg(CYAN)),
         Span::raw(" ".repeat(pad)),
         Span::styled(status_dot, Style::default().fg(status_color)),
         Span::styled(

@@ -1,3 +1,5 @@
+// repotop | macOS resource monitor. Optional input $HOME/.tb/banner
+// for the current user. No TB network access or file writes.
 mod app;
 mod macos;
 mod model;
@@ -19,6 +21,17 @@ use std::io::{self, Write};
 use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
+
+// The TB monitor refreshes separately, so a stalled Air cannot delay rendering.
+fn air_banner() -> Option<String> {
+    let file = std::path::PathBuf::from(std::env::var_os("HOME")?).join(".tb/banner");
+    let meta = file.metadata().ok()?;
+    if meta.len() > 128 || meta.modified().ok()?.elapsed().ok()?.as_secs() > 65 {
+        return None;
+    }
+    let text = std::fs::read_to_string(file).ok()?;
+    (text.starts_with("Air ") && !text.chars().any(char::is_control)).then_some(text)
+}
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 enum CliSort {
@@ -142,6 +155,9 @@ fn print_once_table(snap: &Snapshot, sort_by: SortBy, show_system: bool) -> io::
         format_bytes(sys.swap_used_bytes),
         gpu_str
     )?;
+    if let Some(air) = air_banner() {
+        writeln!(out, "{air}")?;
+    }
     writeln!(out, "{}", "─".repeat(106))?;
     writeln!(
         out,
